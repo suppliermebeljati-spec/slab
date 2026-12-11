@@ -1,4 +1,4 @@
-name: Suar Slab Google Shopping & Images SEO AI Estafet v4.0
+name: Suar Slab Google Shopping & Images SEO AI Estafet v4.2
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
     paths:
       - "images/**"
       - "local_vision_analyzer.py"
-      - "posted_log.json"
+      - "posted_manifest.json"
   workflow_dispatch:
     inputs:
       model:
@@ -28,7 +28,7 @@ on:
       product_hint:
         description: "Konteks produk untuk AI"
         required: false
-        default: "Direct Jepara export manufacturer (Indonesia Suar Slab Furniture Supplier) of single-piece kiln-dried Samanea saman live edge slabs with SVLK V-Legal and ISPM-15 crating."
+        default: "Suar Slab Furniture Supplier & Indonesia Suar Slab Furniture Supplier in Jepara - single-piece kiln-dried Samanea saman wood boards & live edge slabs with SVLK V-Legal and ISPM-15 crating."
         type: string
       limit:
         description: "Jumlah grup 6-foto BARU per run"
@@ -65,9 +65,6 @@ jobs:
           cache: "pip"
           cache-dependency-path: "requirements.txt"
 
-      - name: Regenerate Google Shopping XML Feed
-        run: python generate_merchant_feed.py
-
       - name: Cek cepat apakah ada grup foto baru yang belum di-AI
         id: check_pending
         run: |
@@ -88,9 +85,9 @@ jobs:
           path: |
             ~/.ollama
             ~/.local/ollama
-          key: ollama-turbo-v4-${{ inputs.model || 'gemma4:e4b' }}
+          key: ollama-turbo-v42-${{ inputs.model || 'gemma4:e4b' }}
           restore-keys: |
-            ollama-turbo-v4-
+            ollama-turbo-v42-
 
       - name: Siapkan & jalankan Ollama di Server GitHub
         if: steps.check_pending.outputs.pending != '0'
@@ -119,36 +116,29 @@ jobs:
             ollama pull "$MODEL"
           fi
 
-      - name: Jalankan AI Vision Analyzer v4.0 (Google Shopping & Images SEO)
+      - name: Jalankan AI Vision Analyzer v4.2 (Suar Slab Furniture Supplier + Raw Slab/Suar Slab)
         if: steps.check_pending.outputs.pending != '0'
         run: |
           MODEL="${{ inputs.model || 'gemma4:e4b' }}"
           SKU_PREFIX="${{ inputs.sku_prefix || 'SF-SLAB' }}"
-          HINT="${{ inputs.product_hint || 'Direct Jepara export manufacturer (Indonesia Suar Slab Furniture Supplier) of single-piece kiln-dried Samanea saman live edge slabs with SVLK V-Legal and ISPM-15 crating.' }}"
+          HINT="${{ inputs.product_hint || 'Suar Slab Furniture Supplier & Indonesia Suar Slab Furniture Supplier in Jepara - single-piece kiln-dried Samanea saman wood boards & live edge slabs with SVLK V-Legal and ISPM-15 crating.' }}"
           LIMIT="${{ inputs.limit || '5' }}"
-          python local_vision_analyzer.py \
-            --images-dir images \
-            --output-json products_plan_ai.json \
-            --output-csv katalog_ai.csv \
-            --model "$MODEL" \
-            --sku-prefix "$SKU_PREFIX" \
-            --product-hint "$HINT" \
-            --limit "$LIMIT" \
-            --group-size 6
+          python local_vision_analyzer.py             --images-dir images             --output-json products_plan_ai.json             --output-csv katalog_ai.csv             --model "$MODEL"             --sku-prefix "$SKU_PREFIX"             --product-hint "$HINT"             --limit "$LIMIT"             --group-size 6
 
-      - name: Simpan hasil JSON, CSV & Google Shopping Feed ke GitHub
+      - name: Simpan hasil JSON & CSV ke repositori GitHub (anti-bentrok)
+        if: steps.check_pending.outputs.pending != '0'
         run: |
           git config user.name "suppliermebeljati-spec"
           git config user.email "suppliermebeljati@gmail.com"
-          git add products_plan_ai.json katalog_ai.csv ai_vision_cache.json sku_registry.json google_shopping_feed.xml
+          git add products_plan_ai.json katalog_ai.csv ai_vision_cache.json sku_registry.json
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan untuk di-commit."
           else
-            git commit -m "seo(v4): update Google Shopping & Images editorial catalog"
+            git commit -m "seo(v4.2): update Suar Slab Furniture Supplier & Raw Slab/Suar Slab catalog"
             for attempt in 1 2 3; do
               git pull --rebase --autostash origin main || true
               if git push origin main; then
-                echo "[PUSH OK] Katalog v4.0 & Google Shopping Feed tersimpan."
+                echo "[PUSH OK] Katalog v4.2 tersimpan ke suppliermebeljati-spec/slab."
                 break
               fi
               sleep 3
