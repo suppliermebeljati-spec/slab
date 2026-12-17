@@ -152,7 +152,7 @@ def wait_for_blogger_saved(driver: webdriver.Chrome, min_wait: float = 2.0, max_
     while time.time() < deadline:
         try:
             saved = driver.execute_script(
-                "return Boolean(document.querySelector('[aria-label*="Disimpan"], [aria-label*="Saved"], [data-tooltip*="Disimpan"], [data-tooltip*="Saved"]'));"
+                'return Boolean(document.querySelector(\'[aria-label*="Disimpan"], [aria-label*="Saved"], [data-tooltip*="Disimpan"], [data-tooltip*="Saved"]\'));'
             )
             if saved:
                 return
@@ -665,13 +665,9 @@ def render_v3_editorial_html(item: dict, image_urls: list[str], live_url: str, f
     slug = fab.slugify(fab.clean(item.get("seo_slug")) or title, limit=65)
     meta_desc = fab.clean(item.get("description"))
 
-    raw_labels = [fab.clean(x) for x in (item.get("labels") or []) if fab.clean(x)]
-    if not raw_labels:
-        raw_labels = [fab.clean(item.get("category")) or "Raw Slabs"]
-    if not any(x.lower() == "suar slab" for x in raw_labels):
-        raw_labels.append("Suar Slab")
+    raw_labels = fab.build_product_item_labels(item, title, fab.clean(item.get("category")))
 
-    if raw_body and orig_files:
+    if False and raw_body and orig_files:
         rendered = raw_body
         for idx, fname in enumerate(orig_files):
             target_url = image_urls[idx] if idx < len(image_urls) else image_urls[-1]
@@ -714,11 +710,7 @@ def render_v4_google_shopping_html(item: dict, image_urls: list[str], live_url: 
     slug = fab.slugify(fab.clean(item.get("seo_slug")) or title, limit=65)
     meta_desc = fab.clean(item.get("description"))
 
-    raw_labels = [fab.clean(x) for x in (item.get("labels") or []) if fab.clean(x)]
-    if not raw_labels:
-        raw_labels = [fab.clean(item.get("category")) or "Raw Slabs"]
-    if not any(x.lower() == "suar slab" for x in raw_labels):
-        raw_labels.append("Suar Slab")
+    raw_labels = fab.build_product_item_labels(item, title, fab.clean(item.get("category")))
 
     hd_urls = [re.sub(r"/s320/", "/s1600/", u) for u in image_urls if "/s320/" not in u] or [
         re.sub(r"/s320/", "/s1600/", u) for u in image_urls
@@ -883,8 +875,10 @@ def main() -> None:
     driver = make_driver()
     try:
         for idx, (item, orig_img_paths) in enumerate(queue, start=1):
-            title = fab.clean(item.get("title"))
-            github_slug = fab.slugify(fab.clean(item.get("seo_slug")) or re.sub(r"^jual\s+", "", title, flags=re.I), limit=65)
+            suar_num = fab.next_locked_suar_number(log_data)
+            title = f"{fab.LOCKED_TITLE_PREFIX} - {suar_num}"
+            item["title"] = title
+            github_slug = fab.slugify(title, limit=65)
             custom_slug = fab.slugify(args.slug.strip(), limit=65) if args.slug.strip() else github_slug
 
             orig_names = [p.name for p in orig_img_paths]

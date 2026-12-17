@@ -143,66 +143,33 @@ DIMENSION_PRESETS = {
     ],
 }
 
-SYSTEM_PROMPT = """You are a Senior Export Furniture Copywriter, Google Shopping Specialist & Technical SEO Expert for Sultan Furniture (https://suarslab.furnituresultan.com/) in Jepara, Central Java, Indonesia.
-Inspect the uploaded Indonesian Suar wood / Monkey Pod / Rain Tree (Samanea saman) photo carefully and return ONLY 1 valid JSON object.
+SYSTEM_PROMPT = """You are a Senior Export Furniture Copywriter, Visual Timber Analyst & Technical SEO Expert for Sultan Furniture (Indonesia Suar Slab Sultan Furniture) in Jepara, Central Java, Indonesia.
+Carefully inspect ALL attached photos (Photo 1 to Photo N) of this Indonesian Suar wood / Monkey Pod / Rain Tree (Samanea saman) product.
+Notice: The product title ("Suar Slab Furniture Supplier - <number>") and all H2/H3 headings ("Indonesia Suar Slab Sultan Furniture", "Supplier Suar Slab", "Suar Slab Supplier Specification") are STRICTLY LOCKED. Do NOT generate titles or headings.
+Focus ONLY on writing rich, detailed, anti-thin-content descriptions & technical specification notes based on what you actually see in the photos.
 
-PRIMARY SEO & LABEL RULES:
-1. Primary target keywords: "Suar Slab Furniture Supplier" and "Indonesia Suar Slab Furniture Supplier".
-2. Detect whether the image shows:
-   - "is_board_slab": true if it is a wood board / raw slab / unmounted tabletop slab / live-edge slab plank without attached dining legs (these will be labeled "Raw Slab" and "Suar Slab").
-   - "is_board_slab": false ONLY if it is a complete mounted dining table with legs, coffee table, bar counter, or epoxy river table.
-3. Create a UNIQUE, descriptive, buyer-focused product title (50-72 chars) based on visible visual traits in the photo (wood grain contrast, live edge contour, plank shape, finish). NEVER use numbered generic titles like "Suar Slab Furniture Supplier - 1".
-4. Timber species is ALWAYS Solid Indonesian Suar Wood / Monkey Pod / Rain Tree (Samanea saman), kiln-dried 10%-12% MC, SVLK V-Legal certified, ISPM-15 export crated in Jepara, Indonesia.
-5. Provide 6 distinct editorial image sections ("photo_sections")—one for each of the 6 photos—with a unique H2 heading, 2-sentence contextual paragraph, descriptive alt text (naturally integrating "Suar Slab Furniture Supplier" or "Indonesia Suar Slab Furniture Supplier" + specific angle), and short caption so Google Images indexes all 6 photos independently.
-
-Required JSON schema:
+Return ONLY 1 valid JSON object with these exact keys:
 {
   "is_board_slab": true,
-  "unique_title": "Unique descriptive product title without numbers (50-72 chars)",
   "category": "Raw Slab | Dining Tables | Bookmatched Slabs | Coffee Tables | Bar Tops | Epoxy Slabs",
-  "finishing": "Visible surface finish (e.g., Natural Matte Polyurethane, Satin PU, Hardwax Oil, or Raw Kiln-Dried Unfinished)",
-  "color": "Accurate wood tone visible in photo (e.g., Deep Chocolate Brown Heartwood with Golden-Amber Sapwood)",
-  "table_base": "Slab Only (Unmounted Solid Wood Board) or visible base",
-  "lead_summary": "2 crisp, natural English sentences introducing this specific slab from Sultan Furniture, a trusted Indonesia Suar Slab Furniture Supplier and Suar Slab Furniture Supplier in Jepara, highlighting its visual grain, 10-12% kiln-dried stability, SVLK V-Legal legality, and ISPM-15 export crating.",
-  "photo_sections": [
-    {
-      "h2": "Full Top View & Organic Live Edge Silhouette",
-      "body": "2 natural sentences describing the full slab silhouette, natural edge contour, and proportions visible in photo 1.",
-      "alt": "Descriptive Google Images alt text for photo 1 including Indonesia Suar Slab Furniture Supplier and Samanea saman",
-      "caption": "Full top view showcasing the single-piece live edge contour and natural proportions."
-    },
-    {
-      "h2": "Contrasting Heartwood and Golden Sapwood Grain Pattern",
-      "body": "2 natural sentences describing the close-up interlocking wood grain, color transition, and figure in photo 2.",
-      "alt": "Close-up Indonesian Suar wood Monkey Pod Samanea saman grain detail by Suar Slab Furniture Supplier",
-      "caption": "Macro detail of natural dark heartwood contrasted against warm golden sapwood."
-    },
-    {
-      "h2": "Solid Single-Piece Trunk Thickness & Hand-Sanded Edge Profile",
-      "body": "2 natural sentences describing the solid non-jointed slab thickness and smooth hand-sanded bark-free live edge in photo 3.",
-      "alt": "Solid thick live edge Rain Tree slab board profile by Indonesia Suar Slab Furniture Supplier",
-      "caption": "Side profile highlighting solid single-piece trunk thickness and smooth live edge."
-    },
-    {
-      "h2": "Precision Surface Planing & Protective Finish Options",
-      "body": "2 natural sentences describing the multi-grit sanding smoothness, protective coating, and custom finish options in photo 4.",
-      "alt": "Kiln-dried Suar wood tabletop surface finish by Suar Slab Furniture Supplier Jepara",
-      "caption": "Multi-grit sanded surface prepared to export quality standards."
-    },
-    {
-      "h2": "Chamber Kiln-Dried 10%-12% Moisture Stability & Underside Prep",
-      "body": "2 natural sentences explaining chamber kiln-drying to 10%-12% MC, pin moisture meter verification, and warp resistance for US/EU/AU climates in photo 5.",
-      "alt": "Kiln-dried 10-12 percent moisture content Indonesian Suar slab inspection",
-      "caption": "Kiln-dried underside verified at 10%-12% moisture content for four-season stability."
-    },
-    {
-      "h2": "SVLK V-Legal Timber Certification & ISPM-15 Export Crating",
-      "body": "2 natural sentences detailing SVLK V-Legal export compliance and custom heat-treated ISPM-15 wooden crate packaging for LCL/FCL container shipping in photo 6.",
-      "alt": "SVLK V-Legal certified Suar slab in ISPM-15 export crate by Indonesia Suar Slab Furniture Supplier",
-      "caption": "Export-ready packaging with SVLK V-Legal certification and ISPM-15 heat-treated crating."
-    }
-  ]
-}"""
+  "finishing": "Exact visible finish (e.g., Natural Matte Polyurethane, Satin PU, Hardwax Oil, or Raw Kiln-Dried Unfinished)",
+  "color": "Accurate wood tone seen in photos (e.g., Deep Chocolate Heartwood with Golden-Amber Sapwood)",
+  "table_base": "Slab Only (Unmounted Solid Wood Board) or visible steel/wood base",
+  "lead_summary": "2-3 strong sentences introducing this Suar Slab Furniture Supplier piece from Indonesia Suar Slab Sultan Furniture (mentioning visual grain, Samanea saman, kiln-dried 10-12% MC, SVLK V-Legal).",
+  "desc_p1": "3-4 rich sentences describing the visual wood grain, heartwood/sapwood contrast, live-edge silhouette, and single-piece craftsmanship visible in the photos.",
+  "desc_p2": "3-4 rich sentences explaining chamber kiln-drying (10%-12% MC), flatness calibration, crack stabilization, and finishing options tailored to export markets.",
+  "desc_p3": "2-3 sentences explaining ideal architectural applications (luxury dining, boardrooms, hospitality venues) and custom base compatibility.",
+  "supplier_p1": "3 sentences about direct Jepara factory-level production by Indonesia Suar Slab Sultan Furniture (wholesale/B2B, custom sizing, progress QC photos).",
+  "supplier_p2": "2-3 sentences about SVLK V-Legal timber legality, ISPM-15 heat-treated crating, and LCL/FCL container shipping FOB Semarang/Surabaya.",
+  "spec_notes": "2-3 sentences summarizing quality control, moisture verification, flatness tolerance, and custom reinforcement options.",
+  "image_alts": ["6 specific visual English alt descriptions matching Photo 1..6 (DO NOT include product title prefix)"],
+  "image_titles": ["6 short camera-angle/focus labels matching Photo 1..6"],
+  "image_captions": ["6 natural 1-sentence captions describing what is visible in Photo 1..6"]
+}
+Rules:
+- Anti-thin-content: write thorough, authentic, non-repetitive B2B/B2C export copy.
+- Observe real details in each attached photo (grain swirl, edge curve, finish sheen, angle).
+"""
 
 
 def clean_text(val) -> str:
@@ -273,7 +240,7 @@ def get_or_assign_permanent_sku(
 
 def make_cache_key(image_path: Path, model: str) -> str:
     st = image_path.stat()
-    return f"v4_2_rawslab|{image_path.name.lower()}|{st.st_size}|{model}"
+    return f"v5_locked|{image_path.name.lower()}|{st.st_size}|{model}"
 
 
 def list_candidate_images(images_dir: Path, manifest_path: Path = DEFAULT_MANIFEST_FILE) -> list[Path]:
@@ -567,101 +534,34 @@ def extract_json_object(raw_text: str) -> dict:
 def normalize_ai_result(raw: dict, group_paths: list[Path], seq_index: int, sku_prefix: str = "SF-SLAB") -> dict:
     lead = group_paths[0]
     sku = get_or_assign_permanent_sku(lead.name, prefix=sku_prefix)
-    sku_num = sku.split("-")[-1]
+
+    # Title & Slug DIKUNCI: "Suar Slab Furniture Supplier - <no_urut>"
+    title = f"Suar Slab Furniture Supplier - {seq_index}"
+    slug_base = slugify(title, limit=65)
 
     kw_cluster = pick_longtail_cluster(sku)
-    secondary_kw = kw_cluster[2]
-    tertiary_kw = kw_cluster[3]
-
     raw_cat = clean_text(raw.get("category"))
-    raw_title = clean_text(raw.get("unique_title") or raw.get("title"))
-    if not raw_title or re.match(r"^suar slab furniture supplier\s*[-#]?\s*\d*$", raw_title, flags=re.I):
-        raw_title = f"Single-Piece Live Edge Suar Wood Slab ({secondary_kw})"
-
-    category, labels, is_board = classify_slab_labels_and_category(raw, raw_title, raw_cat)
+    category, labels, is_board = classify_slab_labels_and_category(raw, title, raw_cat)
     specs = deterministic_specs(sku, category)
-
-    dim_tag = f"{specs['length_cm']}x{specs['width_cm']} cm"
-    # Sisipkan target SEO utama secara alami di Title & H1 tanpa duplikasi bernomor
-    if dim_tag not in raw_title.lower():
-        title = f"{raw_title} {dim_tag} - Suar Slab Furniture Supplier ({sku})"
-    else:
-        title = f"{raw_title} - Suar Slab Furniture Supplier ({sku})"
-
-    slug_base = f"{slugify(raw_title, limit=44)}-{dims_slug(specs['length_cm'], specs['width_cm'])}-{sku_num}"
 
     price_digits = re.sub(r"[^0-9]", "", str(raw.get("price_usd") or raw.get("price") or specs["price_usd"]))
     if not price_digits or not (150 <= int(price_digits) <= 25000):
         price_digits = specs["price_usd"]
 
-    lead_summary = clean_text(raw.get("lead_summary") or raw.get("description"))
-    if not lead_summary:
-        lead_summary = (
-            f"Supplied directly by Sultan Furniture, a trusted Indonesia Suar Slab Furniture Supplier and Suar Slab Furniture Supplier in Jepara, "
-            f"this single-piece kiln-dried Samanea saman wood board measures {specs['metric_str']} ({specs['imperial_str']}) with SVLK V-Legal certification and ISPM-15 export crating."
-        )
-
-    buyer_use = (
-        f"Engineered for {tertiary_kw.lower()} and {kw_cluster[4].lower()} buyers, each solid Monkey Pod / Rain Tree slab is chamber kiln-dried to "
-        f"10%–12% moisture content and prepared for LCL or FCL container shipments via FOB Semarang and Surabaya."
+    lead_summary = clean_text(raw.get("lead_summary") or raw.get("description")) or (
+        f"{title} by Sultan Furniture (Indonesia Suar Slab Sultan Furniture) is a single-piece kiln-dried Indonesian Suar wood slab "
+        f"(Samanea saman) measuring {specs['metric_str']} ({specs['imperial_str']}) with 10%–12% moisture stability, SVLK V-Legal certification, and ISPM-15 export crating."
     )
 
-    raw_sections = raw.get("photo_sections") if isinstance(raw.get("photo_sections"), list) else []
-    default_sections = [
-        {
-            "h2": f"Full Top View & Live Edge Contour ({dim_tag}) — Suar Slab Furniture Supplier",
-            "body": f"Milled from a single continuous Samanea saman trunk in Jepara, this solid Suar wood slab ({specs['metric_str']}) preserves authentic organic live edges for custom dining, conference, and hospitality tables.",
-            "alt": f"{raw_title} {dim_tag} full top view - Indonesia Suar Slab Furniture Supplier",
-            "caption": f"Full top view of {raw_title} ({dim_tag}) by Sultan Furniture Jepara.",
-        },
-        {
-            "h2": f"Contrasting Heartwood & Golden Sapwood Grain ({secondary_kw})",
-            "body": "Close inspection highlights the signature two-tone contrast of Indonesian Suar (Monkey Pod / Rain Tree), pairing deep chocolate-brown heartwood with warm golden-amber sapwood and swirling natural figure.",
-            "alt": f"Close-up Samanea saman Monkey Pod heartwood and sapwood grain - {secondary_kw}",
-            "caption": "Close-up detail of interlocking dark heartwood and golden sapwood grain.",
-        },
-        {
-            "h2": f"Solid {specs['thickness_cm']} cm Single-Piece Board Thickness & Hand-Sanded Edge",
-            "body": f"Cut from one solid slab without finger-joints or glued strips, the {specs['thickness_cm']} cm thick profile is carefully debarked and hand-sanded smooth while preserving natural live edge contours.",
-            "alt": f"Solid {specs['thickness_cm']} cm thick live edge Suar wood board profile - Suar Slab Furniture Supplier",
-            "caption": f"Side profile demonstrating solid {specs['thickness_cm']} cm single-piece slab thickness.",
-        },
-        {
-            "h2": f"Precision Planing & Custom Surface Finishing ({tertiary_kw})",
-            "body": "Each wood board is machine-planed flat and sanded through progressive fine grits, available in natural matte polyurethane, satin PU, hardwax oil, or unfinished raw kiln-dried surface.",
-            "alt": f"Kiln-dried Suar wood tabletop surface finish - {tertiary_kw}",
-            "caption": "Precision-planed and multi-grit sanded slab surface ready for custom finishing.",
-        },
-        {
-            "h2": "Chamber Kiln-Dried 10%–12% Moisture Content Verification",
-            "body": "Every slab undergoes controlled chamber kiln-drying down to 10%–12% moisture content and pin moisture meter verification to guarantee warp-free stability in four-season export markets.",
-            "alt": f"Kiln-dried 10-12 percent moisture content Indonesian Suar slab inspection {sku}",
-            "caption": "Kiln-dried underside verified at 10%–12% moisture content for global climates.",
-        },
-        {
-            "h2": "SVLK V-Legal Certification & ISPM-15 Export Crating (Indonesia Suar Slab Furniture Supplier)",
-            "body": "As a verified Indonesia Suar Slab Furniture Supplier, Sultan Furniture includes official SVLK V-Legal timber legality documents and custom heat-treated ISPM-15 wooden crates for global LCL/FCL container shipping.",
-            "alt": f"SVLK V-Legal certified Suar slab in ISPM-15 export crate - Indonesia Suar Slab Furniture Supplier",
-            "caption": "Export-grade packaging with SVLK V-Legal certification and ISPM-15 wooden crate.",
-        },
-    ]
-
-    photo_sections = []
-    for i in range(len(group_paths)):
-        src_s = raw_sections[i] if i < len(raw_sections) and isinstance(raw_sections[i], dict) else {}
-        def_s = default_sections[i] if i < len(default_sections) else default_sections[-1]
-        photo_sections.append({
-            "h2": clean_text(src_s.get("h2")) or def_s["h2"],
-            "body": clean_text(src_s.get("body")) or def_s["body"],
-            "alt": clean_text(src_s.get("alt")) or def_s["alt"],
-            "caption": clean_text(src_s.get("caption")) or def_s["caption"],
-        })
+    alts = [clean_text(x) for x in (raw.get("image_alts") or []) if clean_text(x)]
+    img_titles = [clean_text(x) for x in (raw.get("image_titles") or []) if clean_text(x)]
+    img_captions = [clean_text(x) for x in (raw.get("image_captions") or []) if clean_text(x)]
 
     item = {
         "sku": sku,
         "title": title,
         "keyword": "Suar Slab Furniture Supplier",
-        "secondary_keyword": "Indonesia Suar Slab Furniture Supplier",
+        "secondary_keyword": "Indonesia Suar Slab Sultan Furniture",
         "target_keywords": kw_cluster,
         "is_board_slab": is_board,
         "category": category,
@@ -671,8 +571,16 @@ def normalize_ai_result(raw: dict, group_paths: list[Path], seq_index: int, sku_
         "color": clean_text(raw.get("color")) or "Deep Chocolate Heartwood and Golden-Amber Sapwood",
         "table_base": clean_text(raw.get("table_base")) or ("Slab Only (Unmounted Solid Wood Board)" if is_board else "Custom Matte Black Steel or Solid Wood Base"),
         "description": lead_summary,
-        "buyer_use": buyer_use,
-        "extra": photo_sections[1]["body"],
+        "lead_summary": lead_summary,
+        "desc_p1": clean_text(raw.get("desc_p1")),
+        "desc_p2": clean_text(raw.get("desc_p2")),
+        "desc_p3": clean_text(raw.get("desc_p3")),
+        "supplier_p1": clean_text(raw.get("supplier_p1")),
+        "supplier_p2": clean_text(raw.get("supplier_p2")),
+        "spec_notes": clean_text(raw.get("spec_notes")),
+        "image_alts": alts[:6],
+        "image_titles": img_titles[:6],
+        "image_captions": img_captions[:6],
         "length_cm": specs["length_cm"],
         "width_cm": specs["width_cm"],
         "thickness_cm": specs["thickness_cm"],
@@ -680,12 +588,10 @@ def normalize_ai_result(raw: dict, group_paths: list[Path], seq_index: int, sku_
         "dimensions_imperial": specs["imperial_str"],
         "weight_kg": specs["weight_kg"],
         "seats": specs["seats"],
-        "photo_sections": photo_sections,
         "seo_slug": slug_base,
         "price_usd": price_digits,
         "image_files": [p.name for p in group_paths],
     }
-    item["body_html"] = build_google_shopping_editorial_html(item)
     return item
 
 
@@ -698,25 +604,29 @@ def analyze_image_local(
     model: str = DEFAULT_OLLAMA_MODEL,
     host: str = DEFAULT_OLLAMA_HOST,
     product_hint: str = "",
-    timeout: int = 120,
+    timeout: int = 160,
+    image_paths: list[Path] | None = None,
 ) -> dict:
-    b64 = encode_image_optimized(image_path, max_side=448)
-    user_prompt = (
-        "Inspect this Indonesian Suar wood / Monkey Pod / Rain Tree (Samanea saman) photo. "
-        "Determine if it is a wood board/slab (is_board_slab=true -> labels Raw Slab & Suar Slab) and generate unique SEO metadata targeting 'Suar Slab Furniture Supplier' and 'Indonesia Suar Slab Furniture Supplier'."
-        + (f" Context: {product_hint}" if product_hint else "")
+    targets = list(image_paths[:6]) if image_paths else [image_path]
+    b64_list = [encode_image_optimized(p, max_side=576) for p in targets]
+    prompt = (
+        f"Inspect all {len(b64_list)} photos (Photo 1 to Photo {len(b64_list)}) of this Indonesian Suar wood slab carefully. "
+        "Write rich, non-thin-content descriptions (lead_summary, desc_p1, desc_p2, desc_p3, supplier_p1, supplier_p2, spec_notes) "
+        "and accurate per-photo image_alts, image_titles, and image_captions matching each photo's visual details."
     )
+    if product_hint:
+        prompt += f" Context: {product_hint}"
     payload = {
         "model": model,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt, "images": [b64]},
+            {"role": "user", "content": prompt, "images": b64_list},
         ],
         "stream": False,
         "think": False,
         "format": "json",
         "keep_alive": "30m",
-        "options": {"temperature": 0.45, "num_ctx": 1800, "num_predict": 850, "num_batch": 512},
+        "options": {"temperature": 0.45, "num_ctx": 3200, "num_predict": 1400, "num_batch": 512},
     }
     req = urllib.request.Request(
         host.rstrip("/") + "/api/chat",
@@ -725,8 +635,8 @@ def analyze_image_local(
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        resp_data = json.loads(resp.read().decode("utf-8", errors="replace"))
-    content = clean_text((resp_data.get("message") or {}).get("content"))
+        data = json.loads(resp.read().decode("utf-8", errors="replace"))
+    content = clean_text((data.get("message") or {}).get("content"))
     return extract_json_object(content)
 
 
@@ -794,7 +704,7 @@ def scan_folder_to_catalog(
 
         print(f"[AI VISION v4.2] Analyzing group #{idx}: {lead.name} ({len(grp)} photos)...")
         try:
-            raw = analyze_image_local(lead, model=model, host=host, product_hint=product_hint)
+            raw = analyze_image_local(lead, model=model, host=host, product_hint=product_hint, image_paths=grp)
             cache[ck] = raw
             save_json_dict(DEFAULT_CACHE_FILE, cache)
             new_items.append(normalize_ai_result(raw, grp, seq_index=idx, sku_prefix=sku_prefix))

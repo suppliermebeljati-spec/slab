@@ -106,12 +106,30 @@ def load_seller_profile(profile_key: str = "suarslab") -> dict:
 
 
 def build_product_item_labels(item: dict, title: str = "", category: str = "") -> list[str]:
-    text = f"{category} {title} {' '.join(item.get('labels') or [])}".lower()
+    text = f"{category} {title} {' '.join(item.get('labels') or [])} {clean(item.get('table_base'))}".lower()
+    is_board = item.get("is_board_slab")
+    if is_board is None:
+        is_board = not bool(re.search(r"\b(steel\s+legs|iron\s+legs|hairpin|pedestal|mounted\s+base|coffee\s+table|epoxy|river\s+table|bar\s+counter)\b", text))
+    if is_board or re.search(r"\b(raw\s*slab|board|plank|unmounted|slab\s*only)\b", text):
+        return ["Raw Slab", "Suar Slab"]
     for pat, lbl in SUAR_ITEM_LABEL_RULES:
         if re.search(pat, text, flags=re.I):
-            return [lbl]
-    return ["Dining Tables"]
+            return ["Suar Slab", lbl] if lbl != "Suar Slab" else ["Suar Slab"]
+    return ["Raw Slab", "Suar Slab"]
 
+
+
+LOCKED_TITLE_PREFIX = "Suar Slab Furniture Supplier"
+
+
+def next_locked_suar_number(log_data: dict) -> int:
+    max_num = 0
+    for entry in (log_data or {}).get("posted", []):
+        t = clean(entry.get("title"))
+        m = re.match(r"^Suar\s+Slab\s+Furniture\s+Supplier\s*-\s*(\d+)$", t, flags=re.I)
+        if m:
+            max_num = max(max_num, int(m.group(1)))
+    return max_num + 1
 
 def generate_unique_random_sku(used_skus: set[str], prefix: str = "SF-SLAB") -> str:
     pfx = re.sub(r"[^A-Z0-9-]", "", str(prefix or "SF-SLAB").upper()) or "SF-SLAB"
