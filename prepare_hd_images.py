@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 PREPARE HD IMAGES v3.2 (TURBO PARALLEL) — SUAR SLAB SULTAN FURNITURE
-- Skip otomatis jika file sudah .webp dan beresolusi 1200x800 px (hemat waktu 99% saat restart).
-- Menggunakan multi-threading (semua core CPU) untuk konversi gambar baru.
+- Automatically skips files that are already .webp at 1200x800 px (saves 99% time on restart).
+- Uses multi-threading (all CPU cores) for converting new images.
 - Mengkarantina file rusak/0-byte ke folder `images/_corrupt/`.
 """
 
@@ -25,7 +25,7 @@ def process_single_image(p: Path, corrupt_dir: Path, target_w: int, target_h: in
     try:
         with Image.open(p) as im:
             w, h = im.size
-            # Skip instan jika sudah WebP 1200x800
+            # Instant skip if already WebP 1200x800
             if p.suffix.lower() == ".webp" and w == target_w and h == target_h:
                 return "skipped"
 
@@ -59,13 +59,13 @@ def process_single_image(p: Path, corrupt_dir: Path, target_w: int, target_h: in
 
 def process_images(images_dir: Path, target_w: int = 1200, target_h: int = 800, quality: int = 85) -> None:
     if not images_dir.exists():
-        print(f"[ERROR] Folder tidak ditemukan: {images_dir}")
+        print(f"[ERROR] Folder not found: {images_dir}")
         return
 
     corrupt_dir = images_dir / "_corrupt"
     files = [p for p in images_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS]
     if not files:
-        print("[OK] Tidak ada gambar baru di folder images/.")
+        print("[OK] No new images found in images/.")
         return
 
     workers = min(8, (os.cpu_count() or 4))
@@ -78,7 +78,7 @@ def process_images(images_dir: Path, target_w: int = 1200, target_h: int = 800, 
             stats[res] = stats.get(res, 0) + 1
 
     print(
-        f"[TURBO HD] Baru dikonversi: {stats['converted']} | Sudah HD (skip): {stats['skipped']} | Rusak: {stats['corrupt']}"
+        f"[TURBO HD] Newly converted: {stats['converted']} | Already HD (skipped): {stats['skipped']} | Corrupt: {stats['corrupt']}"
     )
 
 

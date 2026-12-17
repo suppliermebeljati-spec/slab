@@ -4,8 +4,8 @@ LOCAL VISION ANALYZER v4.2 — SUAR SLAB FURNITURE SUPPLIER (https://suarslab.fu
 Perombakan Khusus Target Keyword & Label:
 - Target SEO Utama: "Suar Slab Furniture Supplier" & "Indonesia Suar Slab Furniture Supplier"
 - Diperkuat 60+ variasi long-tail keyword B2B/B2C (Monkey Pod, Rain Tree, Samanea saman, Wholesale, Kiln-Dried, SVLK V-Legal, ISPM-15, FOB Semarang/Surabaya, Hospitality, Custom Dining Table) yang dirotasi alami antar-produk agar tidak duplikat/keyword-stuffing.
-- Aturan Label Otomatis: Jika foto berupa papan slab utuh / raw slab / live edge slab -> wajib masuk label ["Raw Slab", "Suar Slab"]. Jika meja jadi berkaki/epoxy/bookmatched/coffee/bar -> ["Suar Slab", "<Kategori>"].
-- Tata letak 6 gambar HD (1200x800 px) disebar di bawah 6 heading <h2> berbeda + Google Shopping JSON-LD lengkap.
+- Automatic Label Rule: If the photo shows a raw/live-edge/unmounted slab board -> assign labels ["Raw Slab", "Suar Slab"]. Jika meja jadi berkaki/epoxy/bookmatched/coffee/bar -> ["Suar Slab", "<Kategori>"].
+- 6 HD images (1200x800 px) placed under 6 distinct <h2> headings + complete Google Shopping JSON-LD.
 """
 
 import argparse
@@ -294,8 +294,8 @@ def encode_image_optimized(image_path: Path, max_side: int = 448) -> str:
 def classify_slab_labels_and_category(raw: dict, raw_title: str, raw_cat: str) -> tuple[str, list[str], bool]:
     """
     Aturan User:
-    - Jika gambar berupa papan kayu / raw slab / unmounted board -> masukkan ke label ["Raw Slab", "Suar Slab"].
-    - Jika berupa meja jadi / kategori khusus lain -> masukkan ["Suar Slab", "<Kategori>"].
+    - If the image shows a raw wood board / raw slab / unmounted board -> assign labels ["Raw Slab", "Suar Slab"].
+    - If it shows a finished table or other category -> assign labels ["Suar Slab", "<Category>"].
     """
     combined = f"{raw_cat} {raw_title} {clean_text(raw.get('table_base'))}".lower()
     is_board = raw.get("is_board_slab")

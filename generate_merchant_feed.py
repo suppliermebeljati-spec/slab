@@ -2,7 +2,7 @@
 """
 GOOGLE SHOPPING / MERCHANT CENTER XML FEED GENERATOR v4.0
 Otomatis menghasilkan `google_shopping_feed.xml` (format RSS 2.0 Google Merchant Specification)
-dari seluruh produk yang sudah terbit di `posted_log.json` + katalog `products_plan_ai.json`.
+from all published products in `posted_log.json` + `products_plan_ai.json` catalog.
 Bisa langsung di-host di GitHub Pages / Cloudflare / Blogger agar produk dan gambar cepat masuk Google Shopping!
 """
 
@@ -110,7 +110,7 @@ def generate_feed() -> int:
 </rss>
 """
     OUT_XML.write_text(xml_doc, encoding="utf-8")
-    print(f"[MERCHANT FEED] google_shopping_feed.xml diperbarui ({len(entries)} produk).")
+    print(f"[MERCHANT FEED] google_shopping_feed.xml updated ({len(entries)} products).")
     return len(entries)
 
 
