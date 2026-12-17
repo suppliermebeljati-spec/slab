@@ -464,11 +464,16 @@ def build_google_shopping_editorial_html(
             "price": str(item["price_usd"]),
             "priceValidUntil": "2027-12-31",
             "itemCondition": "https://schema.org/NewCondition",
-            "availability": "https://schema.org/MadeToOrder",
+            "availability": "https://schema.org/InStock",
             "seller": {"@type": "Organization", "name": "Sultan Furniture"},
             "shippingDetails": [
                 {
                     "@type": "OfferShippingDetails",
+                    "shippingRate": {
+                        "@type": "MonetaryAmount",
+                        "value": 0,
+                        "currency": "USD",
+                    },
                     "shippingDestination": {
                         "@type": "DefinedRegion",
                         "addressCountry": ["US", "CA", "AU", "GB", "DE", "NL", "AE", "SG"],
