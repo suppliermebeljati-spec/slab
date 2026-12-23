@@ -2133,5 +2133,81 @@
       "The substantial thickness and clean edge profile indicate its readiness for bespoke furniture making.",
       "A perfect example of a kiln-dried, ready-to-use slab from our Indonesian inventory."
     ]
+  },
+  "v5_locked|suar-slab-136d.webp|122756|gemma4:e4b": {
+    "is_board_slab": true,
+    "category": "Raw Slab | Dining Tables | Bookmatched Slabs | Coffee Tables | Bar Tops | Epoxy Slabs",
+    "finishing": "Natural Matte Polyurethane",
+    "color": "Rich Medium-Dark Brown with prominent linear graining",
+    "table_base": "Slab Only (Unmounted Solid Wood Board)",
+    "lead_summary": "Discover this stunning Indonesian Suar Slab from Sultan Furniture, showcasing the dramatic, swirling grain patterns characteristic of Samanea saman (Monkey Pod). Sourced and expertly prepared in Jepara, this kiln-dried slab meets stringent export standards, including SVLK V-Legal certification.",
+    "desc_p1": "The visual narrative of this slab is dominated by deep, undulating grain lines that flow across the surface, creating a dynamic, high-contrast appearance. The wood exhibits a beautiful, rich medium-dark brown tone, with subtle variations in color depth that highlight its natural character. The overall surface displays a high degree of natural movement, making it a unique centerpiece for any high-end interior.",
+    "desc_p2": "Prior to finishing, each slab undergoes rigorous chamber kiln-drying, achieving a stable moisture content of 10-12% MC to prevent future warping or cracking during transit. Our process includes meticulous flatness calibration and stabilization treatments, ensuring the slab maintains structural integrity for international shipping. We offer various finishing options, including the visible Natural Matte Polyurethane, tailored for maximum durability and aesthetic appeal in global markets.",
+    "desc_p3": "This magnificent slab is perfectly suited for creating statement pieces such as luxury dining tables, executive boardroom tops, or bespoke architectural features in high-end hospitality venues. As a raw slab, it offers complete design flexibility, allowing clients to pair it with custom-designed steel or solid wood bases to achieve their precise vision.",
+    "supplier_p1": "As a direct supplier from our Jepara factory floor, Indonesia Suar Slab Sultan Furniture offers unparalleled B2B access to premium raw materials. We specialize in custom sizing and quantity fulfillment, ensuring that large-scale projects receive consistent, high-quality timber. Our production workflow incorporates rigorous quality control checks at every stage.",
+    "supplier_p2": "We guarantee the provenance of our wood through full SVLK V-Legal certification, ensuring ethical and sustainable sourcing practices. All shipments are prepared with ISPM-15 heat-treated crating, making them compliant for global logistics. We facilitate seamless international trade via LCL or FCL container shipping departing from major Indonesian ports like Semarang or Surabaya.",
+    "spec_notes": "Quality control verifies moisture content within the 10-12% target range, while flatness tolerances are maintained to ensure minimal surface deviation for seamless installation. Slab reinforcement options can be discussed upon request to support large or highly figured pieces. The visible finish provides a durable, low-sheen protection that accentuates the wood's natural depth.",
+    "image_alts": [
+      "Close-up view of the dramatic, swirling grain pattern on a dark brown Suar wood slab",
+      "A wide shot showcasing the uniform, rich brown tone of the finished slab",
+      "A medium shot highlighting the deep, dark saturation and linear grain flow of the timber",
+      "A slab displaying a lighter, more golden-amber hue in its grain structure",
+      "A detailed view emphasizing the dense, dark brown coloration and wood texture",
+      "A long, narrow slab showcasing the consistent, deep brown coloration across its length"
+    ],
+    "image_titles": [
+      "Grain Swirl Detail",
+      "Uniform Color Profile",
+      "Linear Grain Flow",
+      "Golden Hue Slab",
+      "Dark Saturation Close-up",
+      "Long Slab Profile"
+    ],
+    "image_captions": [
+      "The dynamic grain pattern of this Samanea saman slab is a testament to its natural beauty.",
+      "This slab presents a consistent, rich brown tone ideal for various interior applications.",
+      "Notice the powerful linear movement captured within the heartwood of this piece.",
+      "A lighter section of the slab showcases the wood's natural variation in tone.",
+      "The deep, saturated color provides a luxurious, weighty aesthetic.",
+      "This long slab offers expansive surface area for large-scale furniture projects."
+    ]
+  },
+  "v5_locked|suar-slab-139d.webp|111312|gemma4:e4b": {
+    "is_board_slab": true,
+    "category": "Raw Slab | Dining Tables | Bookmatched Slabs | Coffee Tables | Bar Tops | Epoxy Slabs",
+    "finishing": "Natural Matte Polyurethane",
+    "color": "Light Golden-Amber to Medium Brown",
+    "table_base": "Slab Only (Unmounted Solid Wood Board)",
+    "lead_summary": "Discover premium Indonesian Suar Slab from Sultan Furniture, featuring stunning, naturally figured Samanea saman wood. These kiln-dried slabs showcase rich grain patterns and are certified SVLK V-Legal, perfect for high-end furniture fabrication.",
+    "desc_p1": "This slab exhibits a beautiful, flowing grain structure with subtle variations in tone, presenting a uniform and highly figured surface. The wood displays the characteristic warmth of Samanea saman, offering a sophisticated, natural aesthetic for any design project. The composition is solid, showcasing the inherent beauty of the natural growth patterns in this tropical hardwood.",
+    "desc_p2": "All slabs undergo rigorous chamber kiln-drying, achieving a stable moisture content of 10-12% MC to minimize future warping and cracking. We ensure meticulous flatness calibration across the entire surface, providing a pristine, ready-to-finish board for export. Custom finishing options, including matte or satin polyurethane, are available to meet specific client requirements.",
+    "desc_p3": "Ideal for creating statement pieces such as luxury dining tables, executive boardroom tops, or bespoke hospitality installations. As a raw slab, it offers unparalleled design flexibility, allowing clients to pair it with any custom base design imaginable.",
+    "supplier_p1": "As a direct supplier from our Jepara factory, Indonesia Suar Slab Sultan Furniture offers unparalleled B2B access to premium raw materials. We specialize in custom sizing and volume orders, ensuring consistent quality control from log to finished slab.",
+    "supplier_p2": "We guarantee full compliance with international trade standards, holding SVLK V-Legal certification for timber legality. All shipments are processed with ISPM-15 heat-treated crating, facilitating smooth logistics via FOB Semarang or Surabaya.",
+    "spec_notes": "Quality control includes moisture verification checks to confirm the 10-12% MC target, alongside stringent flatness tolerance measurements. We can accommodate custom reinforcement requests for larger or more challenging slab dimensions prior to final shipment.",
+    "image_alts": [
+      "Light colored Suar wood slab with straight, uniform grain texture",
+      "Dark brown, highly figured Suar slab showcasing deep grain swirl",
+      "Medium brown slab featuring rich, concentric wood grain patterns",
+      "Warm, rich brown slab with pronounced, linear grain flow",
+      "Highly figured slab displaying complex, wavy grain patterns",
+      "Dark, uniform brown slab with subtle, tight graining"
+    ],
+    "image_titles": [
+      "Uniform Light Grain Slab",
+      "Dark Swirl Grain Slab",
+      "Concentric Grain View",
+      "Linear Grain Feature",
+      "Wavy Figure Slab",
+      "Solid Dark Finish"
+    ],
+    "image_captions": [
+      "This slab presents a smooth, light-toned surface ideal for minimalist designs.",
+      "The deep, dramatic grain of this slab adds an immediate sense of luxury.",
+      "Observe the beautiful, swirling patterns created by the natural growth of Samanea saman.",
+      "This piece showcases a deep, robust color with excellent directional grain.",
+      "The complex figuring in this slab makes it a unique focal point for any room.",
+      "A rich, dark specimen ready for high-end furniture application."
+    ]
   }
 }
