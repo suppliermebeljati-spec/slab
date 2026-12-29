@@ -2741,5 +2741,43 @@
       "This view highlights the smooth, finished surface prepared for immediate installation.",
       "Observe the complex, natural patterns created by the heartwood and sapwood interaction."
     ]
+  },
+  "v5_locked|suar-slab-171d.webp|143044|gemma4:e4b": {
+    "is_board_slab": true,
+    "category": "Raw Slab | Dining Tables | Bookmatched Slabs | Coffee Tables | Bar Tops | Epoxy Slabs",
+    "finishing": "Natural Matte Polyurethane",
+    "color": "Golden-Amber Sapwood with Rich Brown Heartwood",
+    "table_base": "Slab Only (Unmounted Solid Wood Board)",
+    "lead_summary": "Discover this stunning Indonesian Suar Slab, sourced directly from Sultan Furniture in Jepara, featuring the dramatic, swirling grain patterns characteristic of Samanea saman. This premium, kiln-dried slab is guaranteed SVLK V-Legal, offering a centerpiece of natural Indonesian craftsmanship.",
+    "desc_p1": "The visual tapestry of this Suar slab showcases an extraordinary interplay between the light, golden-amber sapwood and the deep, rich brown heartwood. The live edge presents a beautifully organic silhouette, highlighting the natural contours of the tree. Each slab is a unique, single-piece creation, capturing the raw, powerful energy of the forest.",
+    "desc_p2": "Our commitment to quality ensures every slab undergoes rigorous chamber kiln-drying, stabilizing the wood to a consistent 10-12% Moisture Content (MC). This process minimizes future warping and cracking, while our finishing application provides a durable, natural matte polyurethane seal ideal for high-end export applications.",
+    "desc_p3": "This magnificent slab is perfectly suited for creating statement pieces in luxury dining rooms, executive boardrooms, or high-end hospitality venues. As a raw slab, it offers complete design flexibility, accepting any custom base configuration required by your architectural vision.",
+    "supplier_p1": "As a direct factory supplier in Jepara, Indonesia, Sultan Furniture manages the entire process from selection to final quality control. We specialize in B2B wholesale, offering precise custom sizing and maintaining comprehensive QC documentation for every shipment.",
+    "supplier_p2": "We strictly adhere to international timber standards, ensuring all wood is SVLK V-Legal certified. All crating utilizes ISPM-15 heat treatment protocols, guaranteeing smooth transit for LCL or FCL shipments FOB Semarang/Surabaya.",
+    "spec_notes": "Quality control includes moisture verification to ensure MC is within the 10-12% range, and flatness tolerance checks are performed before packaging. Custom reinforcement options are available upon request to support large, complex slab designs.",
+    "image_alts": [
+      "Live edge Suar wood slab displaying swirling golden and brown grain patterns",
+      "Close-up view of rich, dark heartwood grain on a natural slab",
+      "Wide shot of the full, organically shaped Indonesian Samanea saman slab",
+      "Textured surface detail showing the natural matte finish of the wood",
+      "Slab edge profile showcasing the natural, uneven contour of the live edge",
+      "Full slab presented against a clean white background for inspection"
+    ],
+    "image_titles": [
+      "Golden Swirl Slab",
+      "Heartwood Grain Detail",
+      "Full Slab Profile",
+      "Matte Finish Texture",
+      "Live Edge Contour",
+      "Slab Presentation View"
+    ],
+    "image_captions": [
+      "This stunning slab showcases the vibrant contrast between golden sapwood and deep heartwood.",
+      "Examine the intricate, swirling grain structure inherent in premium Samanea saman.",
+      "The entire, organically shaped slab is ready for custom mounting and finishing.",
+      "The natural matte polyurethane finish protects the wood while enhancing its deep tones.",
+      "The beautifully irregular live edge provides a unique, artisanal character to the piece.",
+      "A perfect view of the slab's overall dimension and natural beauty."
+    ]
   }
 }
